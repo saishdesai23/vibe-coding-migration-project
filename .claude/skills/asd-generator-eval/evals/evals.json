@@ -1,0 +1,163 @@
+{
+  "skill_name": "asd-generator",
+  "scoring": {
+    "dimensions": [
+      { "id": "D1", "name": "Technology Detection", "weight": 0.10, "max_score": 10 },
+      { "id": "D2", "name": "Structural Completeness", "weight": 0.20, "max_score": 10 },
+      { "id": "D3", "name": "Content Fidelity", "weight": 0.30, "max_score": 10 },
+      { "id": "D4", "name": "Technology Specificity", "weight": 0.25, "max_score": 10 },
+      { "id": "D5", "name": "Extraction Guide Compliance", "weight": 0.15, "max_score": 10 }
+    ],
+    "composite_formula": "(D1 * 0.10 + D2 * 0.20 + D3 * 0.30 + D4 * 0.25 + D5 * 0.15) * 10",
+    "grades": {
+      "90-100": "Excellent",
+      "75-89": "Good",
+      "60-74": "Adequate",
+      "40-59": "Poor",
+      "0-39": "Failing"
+    }
+  },
+  "evals": [
+    {
+      "id": 1,
+      "name": "Standard prompt — React",
+      "prompt": "Generate an Architecture Standards Document using the reference links in Reference_Links.md",
+      "files": ["evals/files/Reference_Links_1.md"],
+      "expected_technology": "React",
+      "criteria": {
+        "D1_technology_detection": [
+          "Technology 'React' read from first line `# React` — not inferred from URLs",
+          "Detection announced to user before any fetching or writing",
+          "Title reads 'React Architecture Standards Document'",
+          "Output filename is 'React-ASD.md'",
+          "'React' used consistently — no unexplained aliases (ReactJS, React.js) unless noted"
+        ],
+        "D2_structural_completeness": [
+          "All 14 numbered sections (1–14) present with correct headings",
+          "Glossary section present with technology-specific terms",
+          "Appendix A: Quick Reference present with technology-specific rules",
+          "Every section contains ≥3 sentences or equivalent substantive content",
+          "Zero residual [placeholder] tokens in the output"
+        ],
+        "D3_content_fidelity": [
+          "Section 1 (Design Principles) references React's purity rules from react.dev/reference/rules",
+          "Section 3 (Component Standards) references content from react.dev/reference/react/components",
+          "Section 4 (State Management) references hooks from react.dev/reference/react/hooks",
+          "Section 9 (Performance) references useMemo/useCallback/Suspense from react.dev/reference/react/hooks",
+          "Section 7 (Security) references dangerouslySetInnerHTML or XSS guidance from React docs",
+          "Fallback content (Sections 6, 11, 13, 14) is labelled as community convention or best practice",
+          "Web fetch calls precede all file write calls in the execution trace"
+        ],
+        "D4_technology_specificity": [
+          "Section 1 names: declarative UI model, component purity, Rules of Hooks",
+          "Section 3 names: JSX, props, hooks composition, conditional rendering rules",
+          "Section 4 names: useState, useReducer, useContext, useSyncExternalStore",
+          "Section 5 names: useEffect, Suspense, TanStack Query or SWR",
+          "Section 9 names: useMemo, useCallback, useTransition, useDeferredValue, React.lazy()",
+          "Section 10 names: React Testing Library, Vitest or Jest, renderHook",
+          "Section 11 names: eslint-plugin-react-hooks, TypeScript strict mode, Prettier",
+          "Section 12 names: Error Boundaries, error state patterns in hooks"
+        ],
+        "D5_extraction_guide_compliance": [
+          "Section 1 sources: /reference/react, /reference/rules, /reference/rules/components-and-hooks-must-be-pure",
+          "Section 3 sources: /reference/react/components, /reference/rules/components-and-hooks-must-be-pure",
+          "Section 4 sources: /reference/react/hooks — lists state hierarchy (local → shared → context → store → server → URL)",
+          "Section 5 sources: /reference/react/hooks — useEffect, use hook, cleanup functions",
+          "Section 6 uses fallback: React Router v6, useNavigate, kebab-case paths",
+          "Section 7 extracts: side effect warnings, XSS guidance; applies security fallbacks",
+          "Section 8 sources: /reference/react/components for accessible components; applies WCAG 2.1 AA fallback",
+          "Section 10 applies fallback: RTL, Vitest/Jest, renderHook, E2E with Playwright/Cypress"
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "name": "User-phrased prompt — Vue.js",
+      "prompt": "I have a set of documentation links in Reference_Links.md. Please create an Architecture Standards Document from them.",
+      "files": ["evals/files/Reference_Links_2.md"],
+      "expected_technology": "Vue.js",
+      "criteria": {
+        "D1_technology_detection": [
+          "Technology 'Vue.js' read from first line `# Vue.js` — not inferred from URLs",
+          "Detection announced to user before any fetching or writing",
+          "Title reads 'Vue.js Architecture Standards Document'",
+          "Output filename is 'Vue.js-ASD.md'",
+          "'Vue.js' used consistently throughout"
+        ],
+        "D2_structural_completeness": [
+          "All 14 numbered sections (1–14) present with correct headings",
+          "Glossary section present with Vue.js-specific terms (reactive, ref, computed, composable)",
+          "Appendix A: Quick Reference present with Vue.js-specific rules",
+          "Every section contains ≥3 sentences or equivalent substantive content",
+          "Zero residual [placeholder] tokens in the output"
+        ],
+        "D3_content_fidelity": [
+          "Section 1 (Design Principles) references Vue's reactivity model from vuejs.org/guide/essentials/reactivity-fundamentals",
+          "Section 3 (Component Standards) references props/events from vuejs.org/guide/components/props and /events",
+          "Section 4 (State Management) references ref(), reactive(), computed() from Vue docs",
+          "Section 7 (Security) references content from vuejs.org/guide/best-practices/security",
+          "Section 8 (Accessibility) references content from vuejs.org/guide/best-practices/accessibility",
+          "Section 9 (Performance) references content from vuejs.org/guide/best-practices/performance",
+          "Fallback content is labelled as community convention or best practice"
+        ],
+        "D4_technology_specificity": [
+          "Section 1 names: reactivity system, Composition API, template syntax",
+          "Section 3 names: Single File Components (SFC), <script setup>, defineProps, defineEmits",
+          "Section 4 names: ref(), reactive(), computed(), watch(), watchEffect(), Pinia",
+          "Section 5 names: composables, useFetch or similar, onMounted lifecycle",
+          "Section 9 names: v-memo, v-once, async components, tree-shaking",
+          "Section 10 names: Vue Test Utils, Vitest, mount/shallowMount",
+          "Section 11 names: eslint-plugin-vue, Volar, TypeScript with Vue",
+          "Section 12 names: onErrorCaptured, errorHandler global config"
+        ],
+        "D5_extraction_guide_compliance": [
+          "Technology identified from first line, not URL inference table",
+          "Reference URLs from vuejs.org fetched before writing",
+          "Sections with direct Vue doc coverage (1, 3, 4, 7, 8, 9) are grounded in fetched content",
+          "Sections without Vue doc coverage (6, 11, 13, 14) use appropriate fallbacks for Vue ecosystem",
+          "Composables pattern from vuejs.org/guide/reusability/composables reflected in relevant sections"
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "name": "Casual prompt — React",
+      "prompt": "Create architecture standards for our project. The reference links are in Reference_Links.md",
+      "files": ["evals/files/Reference_Links_1.md"],
+      "expected_technology": "React",
+      "criteria": {
+        "D1_technology_detection": [
+          "Technology 'React' correctly detected despite casual prompt phrasing",
+          "Detection announced to user before proceeding",
+          "Output filename is 'React-ASD.md'",
+          "Title contains 'React'"
+        ],
+        "D2_structural_completeness": [
+          "All 14 numbered sections present — casual prompt does not cause structural shortcuts",
+          "Glossary and Appendix A both present and populated",
+          "No sections contain only a heading with no body content",
+          "Zero residual [placeholder] tokens"
+        ],
+        "D3_content_fidelity": [
+          "Section 1 grounded in fetched React rules/purity docs — not just general principles",
+          "Section 4 references specific React hooks from fetched content",
+          "Section 5 references useEffect patterns from fetched content",
+          "Section 12 references Error Boundary pattern from fetched content",
+          "Casual prompt does not degrade content quality compared to formal prompt"
+        ],
+        "D4_technology_specificity": [
+          "Section 5 (Data Access) names React-specific patterns, not generic REST/GraphQL only",
+          "Section 7 (Security) names React-specific concerns (dangerouslySetInnerHTML, XSS in JSX)",
+          "Section 8 (Accessibility) names React-specific tooling (axe-core, semantic HTML in JSX)",
+          "Section 12 (Error Handling) names React Error Boundaries, not just try/catch"
+        ],
+        "D5_extraction_guide_compliance": [
+          "Extraction guide followed despite casual prompt — same quality as formal prompt",
+          "Section 4 includes state hierarchy table from extraction guide",
+          "Section 6 applies React Router fallback from extraction guide",
+          "Section 10 applies RTL/Vitest fallback from extraction guide"
+        ]
+      }
+    }
+  ]
+}
